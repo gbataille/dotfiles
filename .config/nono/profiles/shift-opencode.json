@@ -27,45 +27,46 @@
   },
   "filesystem": {
     "allow": [
+      "~/.gnupg/",
       "~/Documents/Prog/LightFrame/Shift/.git",
       "~/Documents/Prog/LightFrame/Shift/.jj",
       "~/Documents/Prog/LightFrame/Shift/.opencode",
-      "$HOME/.m2/repository/tech/lightframe/shift",
-      "$HOME/Library/Application Support/JetBrains",
-      "$HOME/.local/share/uv",
-      "$HOME/.config/opencode"
+      "~/.m2/repository",
+      "~/Library/Application Support/JetBrains",
+      "~/.local/share/uv",
+      "~/.config/opencode"
     ],
     "read": [
-      "$HOME/.local/bin/",
-      "$HOME/.m2/repository",
-      "$WORKDIR/.idea",
-      "$HOME/.m2/wrapper",
-      "$HOME/.npmrc",
-      "$HOME/.docker/config.json",
-      "$HOME/Library/Application Support/rtk",
-      "$HOME/.config",
-      "/opt/homebrew/bin/python",
-      "$HOME/.config/nono",
-      "$HOME/.local/share/direnv/allow",
+      "~/.local/bin/",
+      "~/.m2/repository",
+      "~/.m2/wrapper",
+      "~/.npmrc",
+      "~/.docker/config.json",
+      "~/Library/Application Support/rtk",
+      "~/.config",
+      "~/.config/nono",
+      "~/.local/share/direnv/allow",
       "~/.opencode",
-      "~/.gnupg/",
-      "~/Documents/Prog/LightFrame"
+      "~/Documents/Prog/LightFrame",
+      "/opt/homebrew/bin/python"
     ],
-    "write": [],
+    "write": [
+    ],
     "allow_file": [
       "/sandbox error"
     ],
     "read_file": [
-      "$HOME/.gitconfig",
-      "$HOME/.bashrc",
-      "$HOME/.condarc",
-      "$HOME/.zshrc",
-      "$HOME/.m2/settings.xml",
-      "$HOME/.rtk/filters.toml",
-      "$HOME/.npmrc",
+      "~/.gitconfig",
+      "~/.bashrc",
+      "~/.condarc",
+      "~/.zshrc",
+      "~/.m2/settings.xml",
+      "~/.rtk/filters.toml",
+      "~/.npmrc",
       "/opt/homebrew/bin/python",
       "/usr/local/sessionmanagerplugin/bin/session-manager-plugin",
-      "~/.gitconfig-lightframe"
+      "~/.gitconfig-lightframe",
+      "~/Documents/Prog/MyConfig/AI/workflow.md"
     ],
     "write_file": [],
     "unix_socket": [
@@ -84,14 +85,16 @@
       "$WORKDIR/devlocal/.secrets.txt"
     ],
     "bypass_protection": [
-      "$HOME/.bashrc",
-      "$HOME/.config/fish",
-      "$HOME/.zshrc",
-      "$HOME/.docker/config.json"
+      "~/.gnupg/",
+      "~/.npmrc",
+      "~/.bashrc",
+      "~/.config/fish",
+      "~/.zshrc",
+      "~/.docker/config.json"
     ],
     "suppress_save_prompt": [
-      "$HOME/.gem/ruby/3.3.10/bin",
-      "$HOME/.rd/bin",
+      "~/.gem/ruby/3.3.10/bin",
+      "~/.rd/bin",
       "/System",
       "~/Documents",
       "~/Documents/Prog"

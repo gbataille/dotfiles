@@ -1,46 +1,40 @@
 {
   "$schema": "https://opencode.ai/config.json",
-  "permission": {
-    "external_directory":  {
-      "*": "ask",
-      "~/.local/**": "allow",
-      "~/.local/**": "allow",
-      "~/.config/opencode/**": "allow",
-      "~/.config/.gnupg/**": "allow",
-      "~/Documents/Prog/LightFrame/**": "allow",
-      "~/.m2/**": "allow",
-      "/tmp/**": "allow",
-      "/var/folders/**": "allow"
-    },
-    "read": {
-      "~/.ripgreprc": "allow",
-      "~/.config/**": "allow",
-      "~/.zshrc": "allow",
-      "~/.zprofile": "allow"
-    },
-    "edit": {
-      "~/.local/**": "deny",
-      "~/.config/.gnupg/**": "deny",
-      "~/.config/opencode/**": "deny"
-    }
-  },
+  "permissions": [
+    { "action": "shell", "resource": "*", "effect": "allow" },
+    { "action": "external_directory", "resource": "*", "effect": "ask" },
+    { "action": "external_directory", "resource": "~/.local/**", "effect": "allow" },
+    { "action": "external_directory", "resource": "~/.config/opencode/**", "effect": "allow" },
+    { "action": "external_directory", "resource": "~/.config/.gnupg/**", "effect": "allow" },
+    { "action": "external_directory", "resource": "~/Documents/Prog/LightFrame/**", "effect": "allow" },
+    { "action": "external_directory", "resource": "~/Documents/Prog/MyConfig/AI/**", "effect": "allow" },
+    { "action": "external_directory", "resource": "~/.m2/**", "effect": "allow" },
+    { "action": "external_directory", "resource": "/tmp/**", "effect": "allow" },
+    { "action": "external_directory", "resource": "/var/folders/**", "effect": "allow" },
+    { "action": "read", "resource": "~/.ripgreprc", "effect": "allow" },
+    { "action": "read", "resource": "~/.config/**", "effect": "allow" },
+    { "action": "read", "resource": "~/.zshrc", "effect": "allow" },
+    { "action": "read", "resource": "~/.zprofile", "effect": "allow" },
+    { "action": "read", "resource": "~/Documents/Prog/MyConfig/AI/workflow.md", "effect": "allow" },
+    { "action": "edit", "resource": "~/.local/**", "effect": "deny" },
+    { "action": "edit", "resource": "~/.config/.gnupg/**", "effect": "deny" },
+    { "action": "edit", "resource": "~/.config/opencode/**", "effect": "deny" }
+  ],
   "instructions": [
+    "/Users/gbataille/Documents/Prog/MyConfig/AI/workflow.md",
     "AGENTS.md"
   ],
-  "tools": {
-    "bash": true
-  },
-  "provider": {
+  "providers": {
     "amazon-bedrock": {
-      "options": {
+      "settings": {
         "region": "eu-central-1",
         "profile": "shift-dev"
       }
     },
     "omlx": {
-      "npm": "@ai-sdk/openai-compatible",
       "name": "oMLX",
-      "options": {
+      "package": "aisdk:@ai-sdk/openai-compatible",
+      "settings": {
         "baseURL": "http://localhost:8000/v1"
       },
       "models": {
@@ -52,32 +46,30 @@
     }
   },
   "mcp": {
-    "lf-mcp-portal": {
-      "type": "remote",
-      "url": "https://mcp-tools.lightframe.cloud/mcp",
-      "oauth": {}
-    },
-    "idea": {
-       "type": "local",
-       "command": [
+    "servers": {
+      "lf-mcp-portal": {
+        "type": "remote",
+        "url": "https://mcp-tools.lightframe.cloud/mcp",
+        "oauth": {}
+      },
+      "idea": {
+        "type": "local",
+        "command": [
           "npx",
           "-y",
           "mcp-remote",
           "http://127.0.0.1:64342/sse",
           "--allow-http"
-       ]
-    },
-    "context7": {
-      "type": "remote",
-      "url": "https://mcp.context7.com/mcp",
-      "headers": {
-        "CONTEXT7_API_KEY": "{env:context7_api_key}"
+        ]
       },
-      "enabled": true
+      "context7": {
+        "type": "remote",
+        "url": "https://mcp.context7.com/mcp",
+        "headers": {
+          "CONTEXT7_API_KEY": "{env:context7_api_key}"
+        },
+        "disabled": false
+      }
     }
-  },
-  "plugin": [
-    "@mohak34/opencode-notifier@latest"
-  ]
+  }
 }
-

@@ -22,7 +22,10 @@ layout {
 
     pane_template name="workdir" {
         pane split_direction="vertical" {
-            pane focus=true
+            pane split_direction="horizontal" {
+                pane focus=true
+                pane
+            }
             pane split_direction="horizontal" {
                 pane
                 pane
@@ -33,7 +36,7 @@ layout {
     decorated name="1. utils" {
         pane split_direction="vertical" {
             pane split_direction="horizontal" {
-                pane cwd="/Users/gbataille/Documents/Prog/LightFrame/Shift/code"
+                pane
                 pane
             }
             pane split_direction="horizontal" {
@@ -47,8 +50,5 @@ layout {
     }
     decorated name="3. Shift" cwd="/Users/gbataille/Documents/Prog/LightFrame/Shift" {
         workdir
-    }
-    decorated name="4. AI" cwd="/Users/gbataille/Documents/Prog/LightFrame/Shift" {
-        pane
     }
 }
