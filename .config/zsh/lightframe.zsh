@@ -21,7 +21,7 @@ alias nrdp='pushd $GITROOT/front/shift; NODE_ENV=production npm run dev; popd'
 alias nrt='pushd $GITROOT/front/shift; npm run test; popd'
 
 alias mcplog='opencode mcp auth lf-mcp-portal'
-alias nonoc='nono run --profile shift-opencode --allow-cwd -v --log-file nono.log opencode --standalone'
+alias nonoc='AWS_PROFILE=agent-shift-dev nono run --profile shift-opencode-net --allow-cwd -- opencode --standalone'
 nonomvn()
 {
   pushd $GITROOT/back

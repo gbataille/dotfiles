@@ -3,20 +3,20 @@
   "registry": "https://registry.nono.sh",
   "packages": {
     "nolabs-ai/opencode": {
-      "version": "0.4.0",
-      "installed_at": "2026-10-19T06:16:22.369101+00:00",
+      "version": "0.4.2",
+      "installed_at": "2026-11-12T08:33:46.670400+00:00",
       "pinned": false,
       "provenance": {
-        "signer_identity": "https://github.com/nolabs-ai/nono-packs/.github/workflows/publish-opencode.yml@refs/tags/opencode-v0.4.0",
+        "signer_identity": "https://github.com/nolabs-ai/nono-packs/.github/workflows/publish-opencode.yml@refs/tags/opencode-v0.4.2",
         "repository": "nolabs-ai/nono-packs",
         "workflow": ".github/workflows/publish-opencode.yml",
-        "ref": "refs/tags/opencode-v0.4.0",
-        "rekor_log_index": 3231025067,
-        "signed_at": "2026-10-12T16:16:07.035418+00:00"
+        "ref": "refs/tags/opencode-v0.4.2",
+        "rekor_log_index": 3565432119,
+        "signed_at": "2026-10-29T10:54:06.129752+00:00"
       },
       "artifacts": {
         "README.md": {
-          "sha256": "82d3a1966458d1f18f7e60fd3a83dcf6b75aa7d8c9dc638cbce9227653083f39",
+          "sha256": "a45a7f565768c92692a27bece27cfe7958e4bd54247ded54718141f4a1eeba3d",
           "type": "plugin"
         },
         "assets/logo.png": {
@@ -24,19 +24,19 @@
           "type": "plugin"
         },
         "bin/ensure-dirs.sh": {
-          "sha256": "1bb7d5a89fe98b2113da9fd8e1ee865cf21c098be9bf6e621d38b699369d4441",
+          "sha256": "af51e6267a09d5afbd4228b606e6e017383784518e23e4ccf27218c870fab9a1",
           "type": "plugin"
         },
         "plugin/nono-sandbox.ts": {
-          "sha256": "710a41a06a8c92d781724583abd6ca557300408058c8043e07977843cff79b91",
+          "sha256": "2c4ff39e31ec6f971e1ac2d13ca89e45e6775b7fa607b67dd09c294fce481ff0",
           "type": "plugin"
         },
         "profiles/opencode.json": {
-          "sha256": "bbcb549e57df8c86c261018071943c1da239ce0be036a83132af8a24b82fc40b",
+          "sha256": "11aeab5a9fd74754495d9d063b0f3253efc58d79cd60f5482e09b81ee5c3ae1a",
           "type": "profile"
         },
         "skills/nono-sandbox/SKILL.md": {
-          "sha256": "3711f3b5f7efa0773cb1ef4679e6cbec850a5300a5f4713d93e9a179244f22a5",
+          "sha256": "ccb3504e4584457414d72456ddc077e652da83a543065744a235e784d9f3465f",
           "type": "plugin"
         },
         "wiring/profile-drafts-dir-marker": {
@@ -48,6 +48,36 @@
         {
           "type": "write_file",
           "dest": "/Users/gbataille/.config/nono/profile-drafts/.nono-opencode-pack-marker",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "type": "write_file",
+          "dest": "/Users/gbataille/.opencode/.nono-opencode-pack-marker",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "type": "write_file",
+          "dest": "/Users/gbataille/.config/opencode/.nono-opencode-pack-marker",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "type": "write_file",
+          "dest": "/Users/gbataille/.cache/opencode/tmp/.nono-opencode-pack-marker",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "type": "write_file",
+          "dest": "/Users/gbataille/.local/share/opencode/.nono-opencode-pack-marker",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "type": "write_file",
+          "dest": "/Users/gbataille/.local/share/opentui/.nono-opencode-pack-marker",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "type": "write_file",
+          "dest": "/Users/gbataille/.local/state/opencode/.nono-opencode-pack-marker",
           "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
         },
         {

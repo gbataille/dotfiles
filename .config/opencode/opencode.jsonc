@@ -3,27 +3,51 @@
   "permissions": [
     { "action": "shell", "resource": "*", "effect": "allow" },
     { "action": "external_directory", "resource": "*", "effect": "ask" },
-    { "action": "external_directory", "resource": "~/.local/**", "effect": "allow" },
-    { "action": "external_directory", "resource": "~/.config/opencode/**", "effect": "allow" },
-    { "action": "external_directory", "resource": "~/.config/.gnupg/**", "effect": "allow" },
     { "action": "external_directory", "resource": "~/Documents/Prog/LightFrame/**", "effect": "allow" },
     { "action": "external_directory", "resource": "~/Documents/Prog/MyConfig/AI/**", "effect": "allow" },
     { "action": "external_directory", "resource": "~/.m2/**", "effect": "allow" },
     { "action": "external_directory", "resource": "/tmp/**", "effect": "allow" },
     { "action": "external_directory", "resource": "/var/folders/**", "effect": "allow" },
+
+    { "action": "external_directory", "resource": "~/.local/**", "effect": "allow" },
+    { "action": "external_directory", "resource": "~/.config/opencode/**", "effect": "allow" },
+    { "action": "external_directory", "resource": "~/.config/.gnupg/**", "effect": "allow" },
+    { "action": "external_directory", "resource": "~/.pyenv/bin/**", "effect": "allow" },
+    { "action": "external_directory", "resource": "~/.pyenv/shims/**", "effect": "allow" },
+    { "action": "external_directory", "resource": "~/.nvm//**", "effect": "allow" },
+    { "action": "external_directory", "resource": "~/Documents/Prog/MyConfig/scripts/**", "effect": "allow" },
+    { "action": "external_directory", "resource": "~/.nix-profile/bin/**", "effect": "allow" },
+    { "action": "external_directory", "resource": "/opt/homebrew/bin/**", "effect": "allow" },
+    { "action": "external_directory", "resource": "/run/current-system/sw/bin/**", "effect": "allow" },
+    { "action": "external_directory", "resource": "/nix/var/nix/profiles/default/bin/**", "effect": "allow" },
+    { "action": "edit", "resource": "~/.local/**", "effect": "deny" },
+    { "action": "edit", "resource": "~/.config/.gnupg/**", "effect": "deny" },
+    { "action": "edit", "resource": "~/.config/opencode/**", "effect": "deny" },
+    { "action": "edit", "resource": "~/.pyenv/bin/**", "effect": "ask" },
+    { "action": "edit", "resource": "~/.pyenv/shims/**", "effect": "ask" },
+    { "action": "edit", "resource": "~/.nvm//**", "effect": "ask" },
+    { "action": "edit", "resource": "~/Documents/Prog/MyConfig/scripts/**", "effect": "ask" },
+    { "action": "edit", "resource": "~/.nix-profile/bin/**", "effect": "ask" },
+    { "action": "edit", "resource": "/opt/homebrew/bin/**", "effect": "ask" },
+    { "action": "edit", "resource": "/run/current-system/sw/bin/**", "effect": "ask" },
+    { "action": "edit", "resource": "/nix/var/nix/profiles/default/bin/**", "effect": "ask" },
+
     { "action": "read", "resource": "~/.ripgreprc", "effect": "allow" },
     { "action": "read", "resource": "~/.config/**", "effect": "allow" },
     { "action": "read", "resource": "~/.zshrc", "effect": "allow" },
     { "action": "read", "resource": "~/.zprofile", "effect": "allow" },
-    { "action": "read", "resource": "~/Documents/Prog/MyConfig/AI/workflow.md", "effect": "allow" },
-    { "action": "edit", "resource": "~/.local/**", "effect": "deny" },
-    { "action": "edit", "resource": "~/.config/.gnupg/**", "effect": "deny" },
-    { "action": "edit", "resource": "~/.config/opencode/**", "effect": "deny" }
+    { "action": "read", "resource": "~/Documents/Prog/MyConfig/AI/workflow.md", "effect": "allow" }
   ],
   "instructions": [
     "/Users/gbataille/Documents/Prog/MyConfig/AI/workflow.md",
     "AGENTS.md"
   ],
+  "experimental": {
+    "policies": [
+      { "effect": "deny", "action": "provider.use", "resource": "*" },
+      { "effect": "allow", "action": "provider.use", "resource": "openai" }
+    ]
+  },
   "providers": {
     "amazon-bedrock": {
       "settings": {
@@ -50,7 +74,8 @@
       "lf-mcp-portal": {
         "type": "remote",
         "url": "https://mcp-tools.lightframe.cloud/mcp",
-        "oauth": {}
+        "oauth": {},
+        "disabled": true
       },
       "idea": {
         "type": "local",
@@ -60,7 +85,8 @@
           "mcp-remote",
           "http://127.0.0.1:64342/sse",
           "--allow-http"
-        ]
+        ],
+        "disabled": false
       },
       "context7": {
         "type": "remote",
@@ -69,6 +95,10 @@
           "CONTEXT7_API_KEY": "{env:context7_api_key}"
         },
         "disabled": false
+      },
+      "figma": {
+        "type": "remote",
+        "url": "https://mcp.figma.com/mcp"
       }
     }
   }

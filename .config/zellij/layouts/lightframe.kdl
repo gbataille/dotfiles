@@ -25,6 +25,7 @@ layout {
             pane split_direction="horizontal" {
                 pane focus=true
                 pane
+                pane
             }
             pane split_direction="horizontal" {
                 pane
